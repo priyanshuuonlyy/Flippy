@@ -35,6 +35,8 @@ test('photo orientation, calibrated matte colors, responsive layout and accessib
       await page.screenshot({ path: fileURLToPath(new URL(`../../flippy-matte-${name}.png`, import.meta.url)), fullPage: true });
     }
     await page.setViewportSize({ width: 390, height: 844 });
+    const onboardClose = page.locator('#onboardCloseBtn');
+    if (await onboardClose.isVisible()) await onboardClose.click();
     await page.locator('#settingsLink').click();
     assert.equal(await page.locator('#accessibilityPanel').evaluate(element => element.open), true);
     await page.waitForFunction(() => document.querySelector('#settingsToggle').getAttribute('aria-expanded') === 'true');

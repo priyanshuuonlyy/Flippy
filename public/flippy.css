@@ -224,9 +224,9 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
   .chat-grid { height: clamp(370px, 51dvh, 590px); border-radius: 24px; }
   .video-top, .video-bottom { padding: 13px; } .video-tag { font-size: 8px; padding: 8px; } .room-badge { font-size: 8px; padding: 8px; }
   .stage-hint { display: none !important; } .video-bottom > span { font-size: 9px; }
-  .empty-state { inset: 62px 14px auto; display: block; } .empty-content { padding: 20px; border-radius: 22px; width: min(100%, 330px); margin: auto; }
+  .empty-state { inset: 46px 14px auto; display: block; } .empty-content { padding: 14px 18px; border-radius: 22px; width: min(100%, 330px); margin: auto; }
   .orbit { width: 44px; height: 44px; border-radius: 15px; margin-bottom: 14px; } .orbit .icon { width: 23px; height: 23px; }
-  .empty-state h2 { font-size: 23px; } .empty-content > p:not(.stage-eyebrow) { font-size: 11px; } .stage-eyebrow { font-size: 7px; }
+  .empty-state h2 { font-size: 21px; margin-bottom: 8px; } .empty-content > p:not(.stage-eyebrow) { font-size: 11px; } .stage-eyebrow { font-size: 7px; }
   .small-pill, .empty-content .orbit, .stage-eyebrow { display: none; } .local-card { width: 112px; height: 133px; right: 13px; bottom: 51px; border-radius: 18px; }
   .local-card .video-top { padding: 5px; } .local-card .video-tag { font-size: 7px; padding: 7px 4px; } .camera-action { border-radius: 10px; }
   .local-actions:has(#switchCameraBtn:not([hidden])) { gap: 0; } .local-card:has(#switchCameraBtn:not([hidden])) { width: 140px; }
@@ -256,10 +256,11 @@ footer { display: flex; justify-content: space-between; align-items: center; fle
   .brand-symbol { display: none; }
   h1 { font-size: 17px; }
   /* Reserve enough vertical breathing room for the lower-right camera preview. */
-  .empty-state { inset: 34px 10px auto; }
-  .empty-content { padding: 12px 14px; }
-  .empty-state h2 { font-size: 18px; margin-bottom: 7px; line-height: 1.12; }
-  .empty-content > p:not(.stage-eyebrow) { font-size: 10px; line-height: 1.4; }
+  .empty-state { inset: 22px 10px auto; }
+  .empty-content { padding: 10px 12px; }
+  .empty-state h2 { font-size: 16px; margin-bottom: 5px; line-height: 1.1; }
+  .empty-content > p:not(.stage-eyebrow) { font-size: 9.5px; line-height: 1.32; }
+  .local-card { height: 118px; bottom: 44px; }
   .controls { grid-template-columns: 1.15fr 0.95fr 0.9fr 0.95fr; }
 }
 @media (orientation: landscape) and (max-height: 550px) { .app-shell { padding: 12px 20px; } .chat-grid { height: 390px; } }
