@@ -43,6 +43,8 @@ test('desktop/mobile UI, real WebRTC, heart sync, camera-off gate, recovery and 
     await first.setViewportSize({ width: 1440, height: 1080 });
     await second.goto(origin);
     for (const page of [first, second]) {
+      const closeBtn = page.locator('#onboardCloseBtn');
+      if (await closeBtn.isVisible()) await closeBtn.click();
       await page.locator('#startButton').click();
       await page.waitForFunction(() => document.querySelector('#notice').textContent.includes('Camera ready'), null, { timeout: 20000 });
       await page.locator('#startButton').click();
@@ -97,7 +99,10 @@ test('permission denial stays out of matching, with an accessible retry', { time
     browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true, args: ['--use-fake-device-for-media-stream'] });
     const context = await browser.newContext();
     await context.addInitScript(() => { navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('Denied', 'NotAllowedError'); }; });
-    const page = await context.newPage(); await page.goto(origin); await page.locator('#startButton').click();
+    const page = await context.newPage(); await page.goto(origin);
+    const closeBtn = page.locator('#onboardCloseBtn');
+    if (await closeBtn.isVisible()) await closeBtn.click();
+    await page.locator('#startButton').click();
     await page.waitForFunction(() => document.querySelector('#notice').textContent.includes('permission was denied'));
     assert.equal(await page.locator('#nextButton').isDisabled(), true);
     assert.equal(await page.locator('#startButton').isEnabled(), true);
